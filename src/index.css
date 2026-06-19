@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --deep-twilight: #03045e;
+    --french-blue: #023e8a;
+    --bright-teal-blue: #0077b6;
+    --blue-green: #0096c7;
+    --turquoise-surf: #00b4d8;
+    --sky-aqua: #48cae4;
+    --frosted-blue: #90e0ef;
+    --frosted-blue-2: #ade8f4;
+    --light-cyan: #caf0f8;
+    --bg-dark: #02031a;
+    --text-dark: #0a1628;
+    --text-secondary: #4a5568;
+    --off-white: #f8fbfd;
+    --light-blue-tint: #e8f4f8;
+    --border-light: rgba(0,119,182,0.15);
+    --border-glow: rgba(0,180,216,0.3);
+
+    --background: 0 0% 100%;
+    --foreground: 220 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 10%;
+    --primary: 201 100% 36%;
+    --primary-foreground: 195 100% 95%;
+    --secondary: 200 50% 96%;
+    --secondary-foreground: 220 30% 10%;
+    --muted: 200 50% 96%;
+    --muted-foreground: 215 16% 35%;
+    --accent: 200 50% 96%;
+    --accent-foreground: 220 30% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 201 100% 36% / 0.15;
+    --input: 201 100% 36% / 0.15;
+    --ring: 201 100% 36%;
+    --radius: 0.625rem;
+  }
+
+  html {
+    /* Smooth scroll disabled to prevent scroll jank during animations.
+       Page transitions are handled smoothly by framer-motion router. */
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-dark);
+    background: #ffffff;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .text-gradient-blue {
+    background: linear-gradient(90deg, var(--sky-aqua), #ffffff, var(--turquoise-surf));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-hero {
+    background: linear-gradient(to bottom, var(--light-cyan), rgba(144, 224, 239, 0.8));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Apply content-visibility to large off-screen sections to skip paint/layout
+     until they scroll near the viewport. contain-intrinsic-size prevents CLS. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+}
+
+/* Marquee animation — uses transform only (compositor layer) */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll pulse — opacity-only animation, cheapest possible */
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+}
+
+.animate-scroll-pulse {
+  animation: scroll-pulse 2s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Limelight indicator landing pulse — subtle scale and opacity bounce */
+@keyframes limelight-icon-pulse {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-limelight-pulse {
+  animation: limelight-icon-pulse 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, opacity;
+}
+
+/* Framer motion animated containers — promote to composite layer */
+[class*="motion"] {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Reduced motion — kill all animations and transitions for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none;
+    will-change: auto;
+  }
+  /* Enhanced prefers-reduced-motion support */
+  [class*="motion"] {
+    will-change: auto;
+  }
+}
